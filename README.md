@@ -8,6 +8,14 @@
 
 <p><a href="https://uniq-smart-rent.mirozdanie6v.workers.dev/"><img src="https://raw.githubusercontent.com/mirozdanie6v/viiversion/refs/heads/viiversion/site_assets/cases/uniq-smart-rent.webp" width="680" alt="UNIQ Smart Rent product screenshot"></a></p>
 
+## Recorded walkthrough
+
+[![Recorded uniq-smart-rent interface](https://raw.githubusercontent.com/mirozdanie6v/viiversion/main/docs/assets/demos/uniq-smart-rent.webp)](https://github.com/mirozdanie6v/viiversion/blob/main/docs/assets/demos/uniq-smart-rent.gif)
+
+[Open the short animation](https://github.com/mirozdanie6v/viiversion/blob/main/docs/assets/demos/uniq-smart-rent.gif) · [Scenario and recording notes](https://github.com/mirozdanie6v/viiversion/tree/main/docs/assets/demos)
+
+Recorded from the public interface on 2026-11-30 (Asia/Bangkok). This browsing walkthrough stops before submitting customer data, bookings or payments. The static preview keeps animation downloads optional.
+
 ## System overview
 
 ```mermaid
@@ -18,7 +26,7 @@ flowchart LR
   C --> E[Manager confirmation fallback]
 ```
 
-**Local verification:** `npm run check` · `npm run test:e2e`
+**Local verification:** `npm ci` · `npm run check` · `npm run test:e2e` (Python Playwright required)
 
 [Workflow history](https://github.com/mirozdanie6v/uniq-smart-rent/actions) · [Security contact](https://github.com/mirozdanie6v/viiversion/blob/main/SECURITY.md)
 
@@ -34,14 +42,13 @@ The client catalog now uses a verified subset of UNIQ's public fleet data from t
 
 Live vehicle availability is **not** claimed. UNIQ's published booking flow requires manager confirmation, so the app uses `manager_confirmation` until a real calendar/database is connected.
 
-The full public catalog currently contains 82 vehicles; this repository ships a verified representative subset and is structured so the remaining official fleet can be imported without redesigning the app.
+The repository includes an imported public fleet snapshot. Catalog size and prices can change; confirm current business data with UNIQ before operational use.
 
 ## Verified public sources
 
 - Catalog: https://uniqmoto.com/en/rentals/motorcycles
 - Contacts: https://uniqmoto.com/en/contact
 - Yamaha MT-09 SP 2023: https://uniqmoto.com/en/rentals/motorcycles/yamaha-mt-09-sp-2023
-- Yamaha X-Max 300 2024: https://uniqmoto.com/en/rentals/motorcycles/yamaha-x-max-2024-76826
 - Yamaha YZF-R7 2023: https://uniqmoto.com/en/rentals/motorcycles/yamaha-r7-2023
 - Honda Rebel 300 2023: https://uniqmoto.com/en/rentals/motorcycles/honda-rebel-300-2023
 - Detech Espero 50cc 2024: https://uniqmoto.com/en/rentals/motorcycles/detech-espero-50cc-2024
@@ -51,7 +58,7 @@ The full public catalog currently contains 82 vehicles; this repository ships a 
 - Client: date selection, verified catalog, official photos, tariff estimate, booking request, MY UNIQ session state, manager fallback.
 - Team demo: current-session requests and valid booking lifecycle transitions.
 - Owner demo: verified public fleet/branch counts plus session request counts; no invented revenue/utilization figures.
-- Languages: RU / EN / VI / KO with browser-language detection and English fallback.
+- Languages: RU / EN / VI / KO / ZH, with browser-language detection and English fallback.
 - Telegram WebApp: optional `ready`, `expand` and BackButton integration; normal web access remains fully supported.
 - Cloudflare Worker API: health, business, vehicles, availability, booking creation and protected staff status updates.
 
@@ -73,9 +80,9 @@ Current deployment is a hybrid Worker + Static Assets application:
 - Worker entry: `src/worker.ts`
 - API routes: `/api/*`
 - D1: schema/migrations included but binding is optional until a real database is created
-- No production booking is silently persisted to browser localStorage
+- The enhanced demo UI uses browser-local request/fleet state. This is separate from the Worker persistence contract and is not shared production CRM data.
 
-Without D1, the booking API returns a deliberate manager-contact fallback rather than pretending persistence succeeded.
+Without D1, the booking API returns a manager-contact fallback. Browser-local demo interactions do not prove that the live Worker persisted a booking. Confirm the deployed UI-to-API wiring, database binding and staff authentication before operational use.
 
 ## Enable real D1 persistence
 
@@ -139,6 +146,16 @@ Migrations live in `migrations/` and include the verified public catalog subset.
 - `PATCH /api/bookings/:id/status` — requires `x-uniq-admin-key`
 
 ## Quality gates
+
+Use Node.js 22, npm, and Python 3. Install the browser test dependency before E2E:
+
+```bash
+npm ci
+python -m pip install playwright
+python -m playwright install chromium
+```
+
+Then run:
 
 ```bash
 npm run lint
