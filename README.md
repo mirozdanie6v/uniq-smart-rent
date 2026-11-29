@@ -18,7 +18,7 @@ Recorded from the public interface on 2026-11-30 (Asia/Bangkok). This browsing w
 
 ## System overview
 
-<img src="https://raw.githubusercontent.com/mirozdanie6v/viiversion/main/docs/assets/architecture/uniq-smart-rent.png" width="744" alt="uniq-smart-rent system overview">
+<img src="https://raw.githubusercontent.com/mirozdanie6v/viiversion/main/docs/assets/architecture/uniq-smart-rent.png?v=20261130.2" width="744" alt="uniq-smart-rent system overview">
 
 [Editable Mermaid source](https://github.com/mirozdanie6v/viiversion/blob/main/docs/assets/architecture/uniq-smart-rent.mmd)
 
