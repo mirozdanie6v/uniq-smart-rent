@@ -18,13 +18,9 @@ Recorded from the public interface on 2026-11-30 (Asia/Bangkok). This browsing w
 
 ## System overview
 
-```mermaid
-flowchart LR
-  A[Customer / staff / owner] --> B[TypeScript SPA]
-  B --> C[Worker API]
-  C --> D[Optional D1 persistence]
-  C --> E[Manager confirmation fallback]
-```
+![uniq-smart-rent system overview](https://raw.githubusercontent.com/mirozdanie6v/viiversion/main/docs/assets/architecture/uniq-smart-rent.svg)
+
+[Editable Mermaid source](https://github.com/mirozdanie6v/viiversion/blob/main/docs/assets/architecture/uniq-smart-rent.mmd)
 
 **Local verification:** `npm ci` · `npm run check` · `npm run test:e2e` (Python Playwright required)
 
