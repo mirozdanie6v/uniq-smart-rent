@@ -1,4 +1,28 @@
+![uniq-smart-rent — VIIVERSION engineering portfolio](https://raw.githubusercontent.com/mirozdanie6v/viiversion/refs/heads/main/docs/assets/uniq-smart-rent-cover.svg)
+
 # UNIQ SMART RENT
+
+**Working demo** — Rental catalog, pricing estimates, booking lifecycle and role-specific customer, staff and owner experiences. Live availability is not connected.
+
+[![GitHub Actions CI](https://github.com/mirozdanie6v/uniq-smart-rent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mirozdanie6v/uniq-smart-rent/actions/workflows/ci.yml) · [Open application](https://uniq-smart-rent.mirozdanie6v.workers.dev/) · [Engineering portfolio](https://github.com/mirozdanie6v/viiversion) · [Engineering standards](https://github.com/mirozdanie6v/viiversion/blob/main/docs/engineering-handbook.md)
+
+<p><a href="https://uniq-smart-rent.mirozdanie6v.workers.dev/"><img src="https://raw.githubusercontent.com/mirozdanie6v/viiversion/refs/heads/viiversion/site_assets/cases/uniq-smart-rent.webp" width="680" alt="UNIQ Smart Rent product screenshot"></a></p>
+
+## System overview
+
+```mermaid
+flowchart LR
+  A[Customer / staff / owner] --> B[TypeScript SPA]
+  B --> C[Worker API]
+  C --> D[Optional D1 persistence]
+  C --> E[Manager confirmation fallback]
+```
+
+**Local verification:** `npm run check` · `npm run test:e2e`
+
+[Workflow history](https://github.com/mirozdanie6v/uniq-smart-rent/actions) · [Security contact](https://github.com/mirozdanie6v/viiversion/blob/main/SECURITY.md)
+
+---
 
 Production-oriented TypeScript application for UNIQ Moto rental operations in Nha Trang.
 
