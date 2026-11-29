@@ -17,6 +17,10 @@ try:
         ctx=browser.new_context(viewport={'width':390,'height':844},locale='ru-RU')
         page=ctx.new_page(); errors=[]
         page.route('https://www.google.com/maps**', lambda route: route.fulfill(status=204, body=''))
+        # Keep deterministic local UI verification independent of telemetry and SDK delivery.
+        # The broader E2E suite uses the same external-service boundary.
+        page.route('https://dashboard.viiversion.com/**', lambda route: route.fulfill(status=204, body=''))
+        page.route('https://telegram.org/js/**', lambda route: route.fulfill(status=204, body=''))
         page.on('console',lambda msg: errors.append(msg.text) if msg.type=='error' else None)
         page.goto('http://127.0.0.1:8765/',wait_until='networkidle')
         page.wait_for_timeout(120)
