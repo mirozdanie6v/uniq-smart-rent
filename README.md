@@ -184,3 +184,9 @@ CI runs these checks on GitHub, including browser E2E across the supported respo
 - payment integration, only if UNIQ changes its current manager/handover process
 - automated repeat-marketing rules
 - deeper owner analytics based on real historical data
+
+
+<!-- viiversion-case-library -->
+## Portfolio case
+
+[Product purpose, user journey and engineering evidence](https://github.com/mirozdanie6v/viiversion/blob/main/docs/cases/uniq-smart-rent.md) · [All VIIVERSION cases](https://github.com/mirozdanie6v/viiversion/blob/main/docs/cases/README.md)
