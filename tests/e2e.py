@@ -63,8 +63,7 @@ try:
                 ]
                 for code,text,html_lang in checks:
                     language.select_option(code)
-                    page.wait_for_timeout(60)
-                    assert page.get_by_text(text,exact=False).count()>=1,(code,text)
+                    page.get_by_text(text,exact=False).first.wait_for(state='visible',timeout=5000)
                     assert page.evaluate('document.documentElement.lang')==html_lang
                 results.append({"scenario":"languages","languages":["ru","vi","en","ko","zh"],"switcher":"header"})
 

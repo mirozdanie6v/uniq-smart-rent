@@ -5,7 +5,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 await rm(path.join(root, 'dist'), { recursive: true, force: true });
 await rm(path.join(root, '.build'), { recursive: true, force: true });
-execFileSync('tsc', ['-p', path.join(root, 'tsconfig.json')], { cwd: root, stdio: 'inherit' });
+execFileSync(process.execPath, [path.join(root, 'node_modules/typescript/bin/tsc'), '-p', path.join(root, 'tsconfig.json')], { cwd: root, stdio: 'inherit' });
 await mkdir(path.join(root, 'dist/assets'), { recursive: true });
 await copyFile(path.join(root, 'index.html'), path.join(root, 'dist/index.html'));
 await copyFile(path.join(root, 'styles.css'), path.join(root, 'dist/styles.css'));
